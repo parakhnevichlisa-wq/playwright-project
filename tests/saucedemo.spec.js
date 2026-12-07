@@ -14,3 +14,19 @@ test('Inventory page displays products', async ({ page }) => {
     await expect(page.locator('.title')).toHaveText('Products');
     await expect(page.locator('.inventory_item')).toHaveCount(6);
 });
+
+test('User can add and remove product from cart', async ({ page }) => {
+    await login(page);
+
+    await page.locator('#add-to-cart-sauce-labs-backpack').click();
+
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+
+    await page.locator('.shopping_cart_link').click();
+
+    await expect(page.locator('.cart_item')).toHaveCount(1);
+
+    await page.locator('#remove-sauce-labs-backpack').click();
+
+    await expect(page.locator('.cart_item')).toHaveCount(0);
+});
