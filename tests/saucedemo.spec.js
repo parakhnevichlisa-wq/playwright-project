@@ -30,3 +30,16 @@ test('User can add and remove product from cart', async ({ page }) => {
 
     await expect(page.locator('.cart_item')).toHaveCount(0);
 });
+
+test('Products can be sorted by price low to high', async ({ page }) => {
+    await login(page);
+
+    await page.locator('.product_sort_container').selectOption('lohi');
+
+    const prices = await page.locator('.inventory_item_price').allTextContents();
+
+    const numericPrices = prices.map(price => Number(price.replace('$', '')));
+    const sortedPrices = [...numericPrices].sort((a, b) => a - b);
+
+    expect(numericPrices).toEqual(sortedPrices);
+});
