@@ -43,3 +43,15 @@ test('Products can be sorted by price low to high', async ({ page }) => {
 
     expect(numericPrices).toEqual(sortedPrices);
 });
+
+test('Login displays error for invalid credentials', async ({ page }) => {
+    await page.goto('https://www.saucedemo.com/');
+
+    await page.getByPlaceholder('Username').fill('standard_user');
+    await page.getByPlaceholder('Password').fill('wrong_password');
+
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    await expect(page.locator('[data-test="error"]'))
+        .toContainText('Username and password do not match');
+});
