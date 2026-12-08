@@ -38,3 +38,19 @@ function calculateOrderTotal(order) {
 
     return total;
 }
+
+function getOrderMessage(status) {
+    switch (status) {
+        case 'paid':
+            return 'Order is ready for processing';
+
+        case 'pending':
+            return 'Waiting for payment';
+
+        case 'cancelled':
+            return 'Order was cancelled';
+
+        default:
+            return 'Unknown order status';
+    }
+}
