@@ -54,3 +54,36 @@ function getOrderMessage(status) {
             return 'Unknown order status';
     }
 }
+
+function getOrdersByStatus(orders, status) {
+    return orders.filter(order => order.status === status);
+}
+
+function getOrdersWithTotal(orders) {
+    return orders.map(order => ({
+        ...order,
+        total: calculateOrderTotal(order),
+    }));
+}
+
+function calculateRevenue(orders) {
+    return orders
+        .filter(order => order.status === 'paid')
+        .reduce((total, order) => {
+            return total + calculateOrderTotal(order);
+        }, 0);
+}
+
+function findOrderById(orders, id) {
+    return orders.find(order => order.id === id);
+}
+
+module.exports = {
+    orders,
+    calculateOrderTotal,
+    getOrderMessage,
+    getOrdersByStatus,
+    getOrdersWithTotal,
+    calculateRevenue,
+    findOrderById,
+};
