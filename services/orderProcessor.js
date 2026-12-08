@@ -24,3 +24,17 @@ const orders = [
         status: 'cancelled',
     },
 ];
+
+function calculateOrderTotal(order) {
+    if (!order.items || order.items.length === 0) {
+        return 0;
+    }
+
+    let total = 0;
+
+    for (const item of order.items) {
+        total += item.price * item.quantity;
+    }
+
+    return total;
+}
